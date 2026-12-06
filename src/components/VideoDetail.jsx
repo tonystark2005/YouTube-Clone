@@ -5,6 +5,8 @@ import AutoDetect from "./Timestamp/DetectTimestamp";
 import ReactPlayer from "react-player";
 
 const VideoDetail = ({ video }) => {
+  const player = useRef(null);
+
   if (!video) {
     return (
       <Box className="loading">
@@ -19,7 +21,6 @@ const VideoDetail = ({ video }) => {
   }
   const videoId = typeof video.id === "string" ? video.id : video.id?.videoId;
   const videoSrc = `https://www.youtube.com/watch?v=${videoId}`;
-  const player = useRef(null);
 
   return (
     <React.Fragment>
