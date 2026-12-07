@@ -1,4 +1,5 @@
 const { defineConfig, devices } = require("@playwright/test");
+const baseURL = "http://127.0.0.1:3000/YouTube-Clone/";
 
 module.exports = defineConfig({
   testDir: "./tests",
@@ -8,12 +9,13 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
+    headless: false,
     trace: "on-first-retry",
   },
   webServer: {
     command: "BROWSER=none npm start",
-    url: "http://127.0.0.1:3000",
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
   projects: [

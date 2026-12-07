@@ -12,10 +12,10 @@ import { Link } from "react-router-dom";
 const Section = ({ section, index, removeSection }) => {
   return (
     <Grid container spacing={2}>
-      <Grid item xs>
+      <Grid size="grow">
         {section.title}
       </Grid>
-      <Grid item xs>
+      <Grid size="grow">
         {section.time}
       </Grid>
       <Grid>
@@ -106,7 +106,7 @@ const UI = () => {
           }}
         />
         <Grid container>
-          <Grid item xs align="center">
+          <Grid size="grow" align="center">
             <Button
               variant="contained"
               color="primary"
@@ -117,18 +117,19 @@ const UI = () => {
               Add
             </Button>
           </Grid>
-          <Grid item xs align="center">
+          <Grid size="grow" align="center">
             <Button variant="contained" component={Link}
             to={{ pathname: "/" }} color="primary" >
               Cancel
             </Button>
           </Grid>
         </Grid>
-        <Grid item xs align="center">
+        <Grid size="grow" align="center">
           <Button
             type="submit"
             component={Link}
-            to={{ pathname: "/", sections: sections }}
+            to="/"
+            state={{ sections }}
             // onClick={() => {props.location.handleManualTimestamp()}}
             align="center"
             variant="contained"
