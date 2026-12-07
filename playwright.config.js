@@ -10,6 +10,7 @@ module.exports = defineConfig({
   reporter: "html",
   use: {
     baseURL,
+    headless: false,
     trace: "on-first-retry",
   },
   webServer: {
